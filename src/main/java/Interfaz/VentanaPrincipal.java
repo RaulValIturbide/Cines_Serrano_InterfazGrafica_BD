@@ -4,15 +4,14 @@
  */
 package Interfaz;
 
+import static ConexionBD.ComunServicioCS.HardcodearBBDD;
 import Interfaz.Vistas.Principal;
-import com.formdev.flatlaf.FlatLightLaf;
+import Interfaz.Vistas.VistaPelicula;
+import Interfaz.Vistas.VistaSala;
 import com.formdev.flatlaf.intellijthemes.materialthemeuilite.FlatMTMaterialLighterIJTheme;
 import java.awt.BorderLayout;
-import java.sql.SQLException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.UIManager;
-import javax.swing.table.DefaultTableModel;
+
 
 /**
  *
@@ -25,8 +24,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
      */
     public VentanaPrincipal() {
         initComponents();
+        HardcodearBBDD();
         IniciarEstilos();
-        IniciarContenido();
+        IniciarContenidoPrincipal();
         /*
         try {
            DefaultTableModel modelo = ConexionBD.ComunServicioCS.ObtenerTabla(" SELECT DNI,NOMBRE FROM PRUEBA; ");
@@ -53,15 +53,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         btnPrincipal1 = new javax.swing.JButton();
         btnPelicula = new javax.swing.JButton();
         btnSala = new javax.swing.JButton();
+        imgTituloSubImagen = new javax.swing.JLabel();
         TituloPrincipal = new javax.swing.JPanel();
         lbTitulo = new javax.swing.JLabel();
         Contenido = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setMaximumSize(new java.awt.Dimension(1024, 640));
-        setMinimumSize(new java.awt.Dimension(1024, 640));
-        setPreferredSize(new java.awt.Dimension(1020, 640));
-        setResizable(false);
+        setMaximumSize(new java.awt.Dimension(32767, 32767));
+        setMinimumSize(new java.awt.Dimension(1050, 700));
+        setPreferredSize(new java.awt.Dimension(1050, 700));
 
         FondoPantalla.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -71,40 +71,59 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         lbSubtitulo.setForeground(new java.awt.Color(0, 0, 0));
         lbSubtitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lbSubtitulo.setText("Cine Y Más");
+        lbSubtitulo.setText("TU CINE ");
 
         btnPrincipal1.setBackground(new java.awt.Color(32, 112, 192));
         btnPrincipal1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnPrincipal1.setForeground(new java.awt.Color(255, 255, 255));
-        btnPrincipal1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/casa-outline.png"))); // NOI18N
+        btnPrincipal1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/casa-outline.png"))); // NOI18N
         btnPrincipal1.setText("Principal");
         btnPrincipal1.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 10, 1, 1, new java.awt.Color(0, 0, 0)));
         btnPrincipal1.setBorderPainted(false);
         btnPrincipal1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnPrincipal1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnPrincipal1.setIconTextGap(10);
+        btnPrincipal1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnPrincipal1MouseClicked(evt);
+            }
+        });
 
         btnPelicula.setBackground(new java.awt.Color(32, 112, 192));
         btnPelicula.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnPelicula.setForeground(new java.awt.Color(255, 255, 255));
-        btnPelicula.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Peliculas-outline.png"))); // NOI18N
+        btnPelicula.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Peliculas-outline.png"))); // NOI18N
         btnPelicula.setText("Peliculas");
         btnPelicula.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 10, 1, 1, new java.awt.Color(0, 0, 0)));
         btnPelicula.setBorderPainted(false);
         btnPelicula.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnPelicula.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnPelicula.setIconTextGap(10);
+        btnPelicula.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnPeliculaMouseClicked(evt);
+            }
+        });
 
         btnSala.setBackground(new java.awt.Color(32, 112, 192));
         btnSala.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnSala.setForeground(new java.awt.Color(255, 255, 255));
-        btnSala.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sala-outline.png"))); // NOI18N
+        btnSala.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/sala-outline.png"))); // NOI18N
         btnSala.setText("Salas");
         btnSala.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 10, 1, 1, new java.awt.Color(0, 0, 0)));
         btnSala.setBorderPainted(false);
         btnSala.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnSala.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnSala.setIconTextGap(10);
+        btnSala.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnSalaMouseClicked(evt);
+            }
+        });
+
+        imgTituloSubImagen.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        imgTituloSubImagen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/LogotipoCS.png"))); // NOI18N
+        imgTituloSubImagen.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout MenuOpcionesLayout = new javax.swing.GroupLayout(MenuOpciones);
         MenuOpciones.setLayout(MenuOpcionesLayout);
@@ -121,6 +140,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(29, 29, 29))
+            .addComponent(imgTituloSubImagen, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         MenuOpcionesLayout.setVerticalGroup(
             MenuOpcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -136,7 +156,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                     .addGroup(MenuOpcionesLayout.createSequentialGroup()
                         .addGap(45, 45, 45)
                         .addComponent(btnSala, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(260, 260, 260))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 237, Short.MAX_VALUE)
+                .addComponent(imgTituloSubImagen, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         TituloPrincipal.setBackground(new java.awt.Color(25, 118, 210));
@@ -149,14 +171,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         TituloPrincipal.setLayout(TituloPrincipalLayout);
         TituloPrincipalLayout.setHorizontalGroup(
             TituloPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(lbTitulo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 770, Short.MAX_VALUE)
+            .addComponent(lbTitulo, javax.swing.GroupLayout.DEFAULT_SIZE, 770, Short.MAX_VALUE)
         );
         TituloPrincipalLayout.setVerticalGroup(
             TituloPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(lbTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
-        Contenido.setPreferredSize(null);
         Contenido.setRequestFocusEnabled(false);
 
         javax.swing.GroupLayout ContenidoLayout = new javax.swing.GroupLayout(Contenido);
@@ -182,7 +203,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         );
         FondoPantallaLayout.setVerticalGroup(
             FondoPantallaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(MenuOpciones, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(MenuOpciones, javax.swing.GroupLayout.DEFAULT_SIZE, 660, Short.MAX_VALUE)
             .addGroup(FondoPantallaLayout.createSequentialGroup()
                 .addComponent(TituloPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
@@ -204,6 +225,21 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnPeliculaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnPeliculaMouseClicked
+        // TODO add your handling code here:
+        IniciarContenidoPelicula();
+    }//GEN-LAST:event_btnPeliculaMouseClicked
+
+    private void btnPrincipal1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnPrincipal1MouseClicked
+        // TODO add your handling code here:
+        IniciarContenidoPrincipal();
+    }//GEN-LAST:event_btnPrincipal1MouseClicked
+
+    private void btnSalaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnSalaMouseClicked
+        // TODO add your handling code here:
+        IniciarContenidoSala();
+    }//GEN-LAST:event_btnSalaMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -221,24 +257,50 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         });
 
     }
-    private  void IniciarEstilos()
-    {
-        lbTitulo.putClientProperty( "FlatLaf.style", "font: 300% semibold.font" );
+    
+   
+    private  void IniciarEstilos(){
+        lbTitulo.putClientProperty("FlatLaf.style", "font: 400% large");
         lbSubtitulo.putClientProperty("FlatLaf.style","font: 300% large.font");
     }
-    private void IniciarContenido()
-    {
+    /**
+     * Metodo que muestra la vista principal de la app
+     */
+    private void IniciarContenidoPrincipal(){
         Principal p1 = new Principal();
-        p1.setSize(740,500);
-        p1.setLocation(0,0);
         
         Contenido.removeAll();
-        Contenido.add(p1,BorderLayout.CENTER);
+        Contenido.setLayout(new BorderLayout());
+        Contenido.add(p1, BorderLayout.CENTER);
         Contenido.revalidate();
-        Contenido.repaint();
-       
+        Contenido.repaint();      
     }
-            
+    /**
+     * Metodo que muestra la vista de la base de datos + MTO de peliculas
+     */
+    
+    private void IniciarContenidoPelicula(){
+        VistaPelicula p1 = new VistaPelicula();
+        
+        Contenido.removeAll();
+        Contenido.setLayout(new BorderLayout());
+        Contenido.add(p1, BorderLayout.CENTER);
+        Contenido.revalidate();
+        Contenido.repaint();  
+    }
+        
+    private void IniciarContenidoSala(){
+        VistaSala p1 = new VistaSala();
+        
+        Contenido.removeAll();
+        Contenido.setLayout(new BorderLayout());
+        Contenido.add(p1, BorderLayout.CENTER);
+        Contenido.revalidate();
+        Contenido.repaint();  
+    }
+    
+    
+       
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Contenido;
@@ -248,6 +310,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnPelicula;
     private javax.swing.JButton btnPrincipal1;
     private javax.swing.JButton btnSala;
+    private javax.swing.JLabel imgTituloSubImagen;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JLabel lbSubtitulo;
     private javax.swing.JLabel lbTitulo;

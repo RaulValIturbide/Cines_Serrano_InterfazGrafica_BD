@@ -1,7 +1,7 @@
 { "database":
   { "host": "localhost",
     "port": 3306,
-    "nombre": "CinesSerrano",
+    "nombre": "cines_serrano",
     "usuario": "root",
     "password": ""
   }
